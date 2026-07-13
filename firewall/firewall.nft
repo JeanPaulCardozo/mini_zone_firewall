@@ -1,0 +1,9 @@
+table inet mini_zone_firewall {
+  chain forward {
+    type filter hook forward priority filter;
+    policy drop;
+    ct state established,related accept
+    ip saddr 172.20.0.20 ip daddr 172.21.0.20 tcp dport 80 accept
+    counter drop
+  }
+}
