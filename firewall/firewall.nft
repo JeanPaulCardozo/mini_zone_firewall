@@ -4,6 +4,7 @@ table inet mini_zone_firewall {
     policy drop;
     ct state established,related accept
     ip saddr 172.20.0.20 ip daddr 172.21.0.20 tcp dport 80 accept
+    ip saddr 172.20.0.20 ip daddr 172.21.0.20 tcp dport 81 counter drop
     counter drop
   }
 }
