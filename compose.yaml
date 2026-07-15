@@ -1,6 +1,16 @@
 services:
+  ssh-server:
+    build:
+      context: ./ssh-server
+    cap_add:
+       - NET_ADMIN
+    networks:
+       server-zone:
+         ipv4_address: 172.21.0.30
+
   client:
-    image: alpine:3.20
+    build:
+      context: ./client
     cap_add:
       - NET_ADMIN
     command: >
